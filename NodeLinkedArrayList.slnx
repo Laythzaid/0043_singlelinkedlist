@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="NodeLinkedArrayList/NodeLinkedArrayList.vcxproj" Id="cb419efa-1860-4ff5-8a63-06e86beb7b0f" />
+</Solution>
