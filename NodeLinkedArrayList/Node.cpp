@@ -44,6 +44,8 @@ public:
 
 		node* previous = Start;
 		node* current = Start;
+
+
 		while ((current != NULL) && (num >= current->val))
 		{
 			if (num == current->val)
@@ -63,6 +65,7 @@ public:
 	{
 		return (Start == NULL);
 	}
+
 	bool Search(int num, node** previous, node** current)
 	{
 		*previous = Start;
@@ -93,6 +96,8 @@ public:
 		delete current;
 		return true;
 	}
+
+
 	void traverse()
 	{
 		if (ListEmpty())
@@ -114,71 +119,89 @@ public:
 		}
 	}
 
-	};
-	int main()
+};
+int main()
+{
+	Linkedlist mhs;
+	int nim;
+	char ch;
+
+	do
 	{
-		Linkedlist mhs;
-		int nim;
-		char ch;
+		cout << "\nMenu" << endl;
+		cout << "1. Menambah data kedalam list" << endl;
+		cout << "2. Menghapus data dari dalam list" << endl;
+		cout << "3. Menampilkan semua data didalam list" << endl;
+		cout << "4. Mencari data dalam list" << endl;
+		cout << "5. Keluar (Exit)" << endl;
+		cout << "Masukkan pilihan (1-5): ";
+		cin >> ch;
 
-		do
+		switch (ch)
 		{
-			cout << "\nMenu" << endl;
-			cout << "1. Menambah data kedalam list" << endl;
-			cout << "2. Menghapus data dari dalam list" << endl;
-			cout << "3. Menampilkan semua data didalam list" << endl;
-			cout << "4. Mencari data dalam list" << endl;
-			cout << "5. Keluar (Exit)" << endl;
-			cout << "Masukkan pilihan (1-5): ";
-			cin >> ch;
+		case '1':
+		{
+			mhs.AddNode();
+			break;
+		}
 
-			switch (ch)
+		case '2':
+		{
+			if (mhs.ListEmpty())
 			{
-			case '1':
-			{
-				mhs.AddNode();
+				cout << "\nList Kosong\n";
 				break;
 			}
+			cout << "\nMasukkan no mahasiswa yang akan dihapus: ";
+			cin >> nim;
+			if (mhs.delNode(nim) == false)
+				cout << "\nData tidak ditemukan\n";
+			else
+				cout << "\nData dengan nomor mahasiswa " << nim << " berhasil dihapus\n";
+		}
+		break;
 
-			case '2':
+		case '3':
+		{
+			mhs.traverse();
+		}
+		break;
+		case '4':
+
+		{
+			if (mhs.ListEmpty() == true)
+
 			{
-				if (mhs.ListEmpty())
-				{
-					cout << "\nList Kosong\n";
-					break;
-				}
-				cout << "\nMasukkan no mahasiswa yang akan dihapus: ";
-				cin >> nim;
-				if (mhs.delNode(nim) == false)
-					cout << "\nData tidak ditemukan\n";
-				else
-					cout << "\nData dengan nomor mahasiswa " << nim << " berhasil dihapus\n";
+				cout << "List is empty\n";
+				break;
 			}
-			break;
-
-			case '3':
+			node* previous, * current;
+			cout << endl;
+			cout << "Masukkan no mahasiswa yang dicari : ";
+			cin >> nim;
+			if (mhs.Search(nim, &previous, &current) == false)
 			{
-				mhs.traverse();
+				cout << endl << "Data tidak ditemukan " << endl;
 			}
-			break;
-			case '4':
-
+			else
 			{
-				if (mhs.ListEmpty() == true)
-
-				{
-					cout << "List is empty\n";
-					break;
-				}
-				node* previous, * current;
+				cout << endl << " Data ditmeukan " << endl;
+				cout << "\n No Mahasiswa: " << current->val << endl;
 				cout << endl;
-				cout << "Masukkan no mahasiswa yang dicari : ";
-				cin >> nim;
-				if (mhs.Search(nim, &previous, &current) == false)
-				{
-					cout << endl << "Data tidak ditemukan " << endl;
-				}
-				else
-				{
+			}
+		}
+		break;
 
+		case '5':
+		{}
+		break;
+
+		default:
+		{
+			cout << "pilihan salah !." << endl;
+		}
+		break;
+		}
+	} while (ch != '5');
+	return 0;
 }
