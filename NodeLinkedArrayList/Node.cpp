@@ -132,4 +132,26 @@ public:
 			cout << "Masukkan pilihan (1-5): ";
 			cin >> ch;
 
+			switch (ch)
+			{
+			case '1':
+			{
+				mhs.AddNode();
+				break;
+			}
+
+			case '2':
+			{
+				if (mhs.ListEmpty())
+				{
+					cout << "\nList Kosong\n";
+					break;
+				}
+				cout << "\nMasukkan no mahasiswa yang akan dihapus: ";
+				cin >> nim;
+				if (mhs.delNode(nim) == false)
+					cout << "\nData tidak ditemukan\n";
+				else
+					cout << "\nData dengan nomor mahasiswa " << nim << " berhasil dihapus\n";
+
 }
