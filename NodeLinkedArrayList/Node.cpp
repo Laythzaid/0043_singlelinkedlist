@@ -44,6 +44,25 @@ public:
 
 		node* previous = Start;
 		node* current = Start;
+		while ((current != NULL) && (num >= current->val))
+		{
+			if (num == current->val)
+			{
+				cout << " Duplikasi the value tidak diijinkan\n\n";
+				return;
+			}
+			previous = current;
+			current = current->next;
+		}
+
+		nodeBaru->next = current;
+		previous->next = nodeBaru;
+	}
+
+	bool ListEmpty()
+	{
+		return (Start == NULL);
+	}
 
 
 }
