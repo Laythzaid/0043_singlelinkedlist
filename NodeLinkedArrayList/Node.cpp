@@ -63,6 +63,35 @@ public:
 	{
 		return (Start == NULL);
 	}
+	bool Search(int num, node** previous, node** current)
+	{
+		*previous = Start;
+		*current = Start;
 
+		while ((*current != NULL) && (num != (*current)->val))
+		{
+			*previous = *current;
+			*current = (*current)->next;
+		}
+
+		return (*current != NULL);
+	}
+
+	bool delNode(int num)
+	{
+		node* current, * previous;
+
+		if (!Search(num, &previous, &current))
+			return false;
+
+		if (current == Start)
+			Start = Start->next;
+		else
+			previous->next = current->next;
+
+
+		delete current;
+		return true;
+	}
 
 }
