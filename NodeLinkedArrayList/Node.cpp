@@ -153,5 +153,25 @@ public:
 					cout << "\nData tidak ditemukan\n";
 				else
 					cout << "\nData dengan nomor mahasiswa " << nim << " berhasil dihapus\n";
+			}
+			break;
+
+			case '3':
+			{
+				mhs.traverse();
+			}
+			break;
+			case '4':
+
+			{
+				if (mhs.ListEmpty() == true)
+
+				{
+					cout << "List is empty\n";
+					break;
+				}
+				node* previous, * current;
+				cout << endl;
+				cout << "Masukkan no mahasiswa yang dicari : ";
 
 }
