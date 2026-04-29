@@ -93,5 +93,24 @@ public:
 		delete current;
 		return true;
 	}
+	void traverse()
+	{
+		if (ListEmpty())
+		{
+			cout << "List Empty\n";
+		}
+		else
+		{
+			cout << "\nData didalam list adalah\n";
 
+			node* currentNode = Start;
+			while (currentNode != NULL) {
+
+				cout << currentNode->val << endl;
+				currentNode = currentNode->next;
+			}
+			cout << endl;
+
+		}
+	}
 }
